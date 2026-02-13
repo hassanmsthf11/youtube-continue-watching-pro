@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Generate Extension Icons</title>
+    <style>
+        body {
+            font-family: Arial;
+            padding: 40px;
+            background: #1a1a1a;
+            color: white;
+        }
+
+        .icons {
+            display: flex;
+            gap: 40px;
+            align-items: end;
+            margin: 30px 0;
+        }
+
+        .icon-box {
+            text-align: center;
+        }
+
+        canvas {
+            border: 1px solid #444;
+            border-radius: 8px;
+        }
+
+        h1 {
+            color: #ff0000;
+        }
+
+        p {
+            color: #aaa;
+        }
+
+        .instructions {
+            background: #2a2a2a;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 30px;
+        }
+
+        code {
+            background: #333;
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>🎬 YouTube Continue Watching Icons</h1>
+    <p>Right-click each icon and select "Save image as..." to save them.</p>
+
+    <div class="icons">
+        <div class="icon-box">
+            <canvas id="icon16" width="16" height="16"></canvas>
+            <p>icon16.png</p>
+        </div>
+        <div class="icon-box">
+            <canvas id="icon48" width="48" height="48"></canvas>
+            <p>icon48.png</p>
+        </div>
+        <div class="icon-box">
+            <canvas id="icon128" width="128" height="128"></canvas>
+            <p>icon128.png</p>
+        </div>
+    </div>
+
+    <div class="instructions">
+        <h3>📁 Save icons to:</h3>
+        <code>F:\New folder (2)\youtube-continue-watching\icons\</code>
+    </div>
+
+    <script>
+        function drawIcon(canvas) {
+            const ctx = canvas.getContext('2d');
+            const size = canvas.width;
+            const center = size / 2;
+
+            // Clear with transparent background
+            ctx.clearRect(0, 0, size, size);
+
+            // Background circle
+            ctx.beginPath();
+            ctx.arc(center, center, size * 0.45, 0, Math.PI * 2);
+            ctx.fillStyle = '#1a1a1a';
+            ctx.fill();
+
+            // Progress ring background
+            ctx.beginPath();
+            ctx.arc(center, center, size * 0.38, 0, Math.PI * 2);
+            ctx.strokeStyle = '#3a3a3a';
+            ctx.lineWidth = size * 0.08;
+            ctx.stroke();
+
+            // Progress ring (70% filled)
+            ctx.beginPath();
+            ctx.arc(center, center, size * 0.38, -Math.PI / 2, -Math.PI / 2 + Math.PI * 1.4);
+            ctx.strokeStyle = '#ff0000';
+            ctx.lineWidth = size * 0.08;
+            ctx.lineCap = 'round';
+            ctx.stroke();
+
+            // Play button triangle
+            ctx.beginPath();
+            const playSize = size * 0.22;
+            const offsetX = size * 0.05; // Slight offset to center visually
+            ctx.moveTo(center - playSize * 0.5 + offsetX, center - playSize);
+            ctx.lineTo(center - playSize * 0.5 + offsetX, center + playSize);
+            ctx.lineTo(center + playSize + offsetX, center);
+            ctx.closePath();
+            ctx.fillStyle = '#ffffff';
+            ctx.fill();
+        }
+
+        // Draw all sizes
+        drawIcon(document.getElementById('icon16'));
+        drawIcon(document.getElementById('icon48'));
+        drawIcon(document.getElementById('icon128'));
+    </script>
+</body>
+
+</html>

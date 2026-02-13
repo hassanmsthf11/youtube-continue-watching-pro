@@ -1,0 +1,183 @@
+/* YouTube Continue Watching - Floating Panel Styles */
+
+#yt-continue-watching-panel {
+    position: fixed;
+    bottom: 80px;
+    right: 20px;
+    width: 320px;
+    max-height: 400px;
+    background: #1a1a1a;
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    z-index: 9999;
+    font-family: 'YouTube Sans', 'Roboto', Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.yt-cw-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background: linear-gradient(135deg, #282828 0%, #1a1a1a 100%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    cursor: grab;
+    user-select: none;
+}
+
+.yt-cw-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+}
+
+.yt-cw-close {
+    background: transparent;
+    border: none;
+    color: #aaa;
+    font-size: 20px;
+    cursor: pointer;
+    padding: 0 4px;
+    line-height: 1;
+    transition: color 0.2s;
+}
+
+.yt-cw-close:hover {
+    color: #ff4444;
+}
+
+.yt-cw-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 8px;
+}
+
+.yt-cw-list::-webkit-scrollbar {
+    width: 4px;
+}
+
+.yt-cw-list::-webkit-scrollbar-thumb {
+    background: #3a3a3a;
+    border-radius: 2px;
+}
+
+.yt-cw-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s;
+    position: relative;
+}
+
+.yt-cw-item:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.yt-cw-thumb {
+    width: 80px;
+    height: 45px;
+    border-radius: 6px;
+    object-fit: cover;
+    background: #333;
+    flex-shrink: 0;
+}
+
+.yt-cw-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.yt-cw-item-title {
+    font-size: 12px;
+    font-weight: 500;
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 6px;
+}
+
+.yt-cw-progress-wrap {
+    height: 3px;
+    background: #3a3a3a;
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 4px;
+}
+
+.yt-cw-progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #ff0000, #ff4444);
+    border-radius: 2px;
+}
+
+.yt-cw-time {
+    font-size: 10px;
+    color: #aaa;
+}
+
+.yt-cw-delete {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    background: rgba(0, 0, 0, 0.7);
+    border: none;
+    color: #888;
+    font-size: 14px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    cursor: pointer;
+    opacity: 0;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.yt-cw-item:hover .yt-cw-delete {
+    opacity: 1;
+}
+
+.yt-cw-delete:hover {
+    background: #ff4444;
+    color: #fff;
+}
+
+.yt-cw-empty {
+    padding: 24px;
+    text-align: center;
+    color: #666;
+    font-size: 13px;
+    display: none;
+}
+
+.yt-cw-footer {
+    padding: 10px 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    justify-content: flex-end;
+}
+
+.yt-cw-clear {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #aaa;
+    font-size: 11px;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.yt-cw-clear:hover {
+    background: rgba(255, 0, 0, 0.1);
+    border-color: #ff4444;
+    color: #ff4444;
+}

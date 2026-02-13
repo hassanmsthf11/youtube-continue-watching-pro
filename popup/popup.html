@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Continue Watching</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+  <div class="container">
+    <!-- Streak Badge -->
+    <div id="streakBadge" class="streak-badge" style="display: none;"></div>
+
+    <header class="header">
+      <div class="logo">
+        <svg class="play-icon" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M8 5v14l11-7z" />
+        </svg>
+        <div class="title-group">
+          <h1>Continue Watching</h1>
+          <span class="subtitle">Never lose your progress</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="settingsBtn" class="icon-btn" title="Settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3" />
+            <path
+              d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+          </svg>
+        </button>
+        <button id="clearAll" class="icon-btn danger" title="Clear all">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 6h18M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2m3 0v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6h14z" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Daily Goal Progress -->
+    <div id="dailyGoal" class="daily-goal"></div>
+
+    <!-- Search & Controls -->
+    <div class="controls">
+      <div class="search-wrapper">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8" />
+          <path d="M21 21l-4.35-4.35" />
+        </svg>
+        <input type="text" id="searchInput" placeholder="Search videos... (press /)" autocomplete="off">
+        <button id="addBtn" class="add-btn" title="Add video manually">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 5v14M5 12h14"></path>
+          </svg>
+        </button>
+      </div>
+      <select id="sortSelect" title="Sort by">
+        <option value="recent">📅 Recent</option>
+        <option value="progress">📊 Progress</option>
+        <option value="duration">⏱️ Time Left</option>
+        <option value="priority">⭐ Priority</option>
+      </select>
+    </div>
+
+    <!-- Filter Tabs -->
+    <div class="filter-tabs">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="music">🎵 Music</button>
+      <button class="filter-btn" data-filter="bookmarked">🔖 Saved</button>
+      <button class="filter-btn" data-filter="priority">⭐ Priority</button>
+      <button class="filter-btn" data-filter="notes">📝 Notes</button>
+      <button class="filter-btn" data-filter="short">⚡ Short</button>
+      <button class="filter-btn" data-filter="long">🎬 Long</button>
+    </div>
+
+    <!-- Stats Bar -->
+    <div id="stats" class="stats-bar"></div>
+
+    <!-- Video List -->
+    <main id="videoList" class="video-list"></main>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="empty-state" style="display: none;">
+      <div class="empty-icon">🎬</div>
+      <h2>No videos to continue</h2>
+      <p>Watch YouTube videos and we'll track your progress automatically!</p>
+      <div class="empty-features">
+        <span>🔥 Earn streaks</span>
+        <span>📝 Add notes</span>
+        <span>⏰ Set reminders</span>
+      </div>
+      <div class="empty-tip">
+        <span class="kbd">Alt</span> + <span class="kbd">C</span> for floating panel
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <span class="video-count"><span id="count">0</span> videos</span>
+      <span class="shortcut-hint"><span class="kbd">/</span> search · <span class="kbd">Esc</span> close</span>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+
+</html>
